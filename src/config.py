@@ -8,6 +8,7 @@ load_dotenv(PROJECT_ROOT / ".env")
 
 DATA_DIR = PROJECT_ROOT / "data"
 RAW_DATA_PATH = DATA_DIR / "raw"
+RAW_DATA_FILE = "bitext_customer_support.csv"
 PROCESSED_DATA_PATH = DATA_DIR / "processed"
 
 MODELS_DIR = PROJECT_ROOT / "models"

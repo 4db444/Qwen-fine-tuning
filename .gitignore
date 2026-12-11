@@ -10,7 +10,6 @@ build/
 .env
 .venv/
 venv/
-.*/
 
 # Jupyter
 .ipynb_checkpoints/
@@ -32,3 +31,8 @@ reports/tables/*
 .vscode/
 .idea/
 
+# opencode
+.opencode/node_modules/
+
+# local
+uv.lock
