@@ -1,13 +1,18 @@
-from datasets import Dataset, DatasetDict, load_dataset
+from pathlib import PosixPath
 
-from ..config import DATASET_NAME, DATASET_SPLIT
+from datasets import Dataset, DatasetDict
+from pandas import read_csv
+
+from ..config import RAW_DATA_FILE, RAW_DATA_PATH
 
 
-def load_data (dataset_name : str = DATASET_NAME, split : str = DATASET_SPLIT) -> Dataset:
-    dataset = load_dataset(dataset_name, split=split)
+def load_data (path : PosixPath = RAW_DATA_PATH / RAW_DATA_FILE) -> Dataset:
+    df = read_csv(path)
+    dataset = Dataset.from_pandas(df, preserve_index=False)
     return dataset
 
 
-def load_data_dict (dataset_name : str = DATASET_NAME) -> DatasetDict:
-    dataset = load_dataset(dataset_name)
-    return dataset
+def load_data_dict (path : PosixPath = RAW_DATA_PATH / RAW_DATA_FILE) -> DatasetDict:
+    dataset = load_data(path)
+    dataset_dict = DatasetDict({"train": dataset})
+    return dataset_dict
