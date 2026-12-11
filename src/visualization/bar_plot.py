@@ -4,8 +4,11 @@ from pandas import DataFrame
 from matplotlib import pyplot
 from seaborn import barplot
 
+from ..utils import ensure_dir
+
 
 def create_bar_plot (df : DataFrame, x_col : str, y_col : str, title : str, path : PosixPath, name : str, top_n : int | None = None) -> None:
+    ensure_dir(path)
     plot_df = df.copy()
     if top_n is not None:
         plot_df = plot_df.head(top_n)
