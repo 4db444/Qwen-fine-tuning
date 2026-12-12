@@ -1,6 +1,7 @@
 from inspect import signature
 from pathlib import PosixPath
 
+from transformers import EarlyStoppingCallback
 from trl import SFTConfig, SFTTrainer
 
 
@@ -45,7 +46,7 @@ def _build_training_args (output_dir : PosixPath, epochs : int, batch_size : int
     return args
 
 
-def train_model (model, tokenizer, train_dataset, eval_dataset, output_dir : PosixPath, epochs : int, batch_size : int, gradient_accumulation_steps : int, learning_rate : float, weight_decay : float, warmup_ratio : float, logging_steps : int, save_strategy : str, evaluation_strategy : str, seed : int, max_length : int = 512, max_steps : int = -1) -> SFTTrainer:
+def train_model (model, tokenizer, train_dataset, eval_dataset, output_dir : PosixPath, epochs : int, batch_size : int, gradient_accumulation_steps : int, learning_rate : float, weight_decay : float, warmup_ratio : float, logging_steps : int, save_strategy : str, evaluation_strategy : str, seed : int, max_length : int = 512, early_stopping_patience : int | None = None, max_steps : int = -1) -> SFTTrainer:
     training_args = _build_training_args(
         output_dir=output_dir,
         epochs=epochs,
@@ -78,6 +79,9 @@ def train_model (model, tokenizer, train_dataset, eval_dataset, output_dir : Pos
         kwargs["dataset_text_field"] = "text"
     if "max_seq_length" in trainer_params:
         kwargs["max_seq_length"] = max_length
+
+    if early_stopping_patience is not None and "callbacks" in trainer_params:
+        kwargs["callbacks"] = [EarlyStoppingCallback(early_stopping_patience=early_stopping_patience)]
 
     trainer = SFTTrainer(**kwargs)
     trainer.train()
